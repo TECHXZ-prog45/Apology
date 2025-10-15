@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sorry Aditi 💜</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{
+      font-family:"Poppins",system-ui,Arial;
+      color:#fff;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background: url('stars.jpg') center/cover no-repeat fixed; /* replace with your file or URL */
+      padding:20px;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    .panel {
+      width:100%;
+      max-width:820px;
+      text-align:center;
+      background: rgba(0,0,0,0.35);
+      border-radius:14px;
+      padding:28px;
+      backdrop-filter: blur(6px);
+      position:relative;
+    }
+
+    /* envelope: white body + black triangular flap */
+    .envelope {
+      width:160px;
+      height:104px;
+      margin:0 auto 18px;
+      background:#fff;
+      border-radius:8px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+      position:relative;
+    }
+    .envelope::before{
+      content:"";
+      position:absolute;
+      left:50%;
+      top:-2px;
+      transform:translateX(-50%);
+      width:0;
+      height:0;
+      border-left:80px solid transparent;
+      border-right:80px solid transparent;
+      border-bottom:50px solid #000; /* black flap */
+      border-bottom-color:#000;
+    }
+
+    /* password UI */
+    .password-area{
+      margin-bottom:14px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:12px;
+    }
+    .password-card{
+      background: rgba(0,0,0,0.55);
+      padding:14px 18px;
+      border-radius:12px;
+      display:inline-flex;
+      gap:10px;
+      align-items:center;
+      color:#fff;
+    }
+    .password-card input{
+      padding:10px 12px;
+      border-radius:8px;
+      border:none;
+      outline:none;
+      width:220px;
+      font-size:15px;
+      text-align:center;
+      background: rgba(255,255,255,0.08);
+      color:#fff;
+    }
+    .password-card button{
+      padding:10px 14px;
+      border-radius:8px;
+      border:none;
+      cursor:pointer;
+      background: linear-gradient(90deg,#6b4efb,#8b5cff);
+      color:#fff;
+      font-weight:600;
+    }
+    .hint{
+      margin-top:8px;
+      font-size:13px;
+      color: rgba(255,255,255,0.95); /* white hint */
+      opacity:0.95;
+    }
+
+    /* letter area (hidden at start) */
+    .letter {
+      display:none;
+      color:#fff;
+      text-align:left;
+      margin: 0 auto;
+      max-width:720px;
+      font-size:18px;
+      line-height:1.7;
+      background: rgba(0,0,0,0.45);
+      border-radius:12px;
+      padding:26px;
+      box-shadow: 0 12px 36px rgba(0,0,0,0.55);
+      animation: fadeUp .45s ease forwards;
+    }
+    .letter h2{ font-family:'Dancing Script',cursive; font-size:34px; margin-bottom:12px; color:#ecd8ff; }
+    @keyframes fadeUp {
+      from { opacity:0; transform: translateY(10px) }
+      to { opacity:1; transform: translateY(0) }
+    }
+
+    /* forgive button bottom center */
+    .forgive-wrap {
+      position: relative;
+      margin-top:18px;
+      height:84px; /* reserve space so button sits visibly separated */
+    }
+    .forgive-btn {
+      display:none;
+      position:absolute;
+      left:50%;
+      transform:translateX(-50%);
+      bottom:12px;
+      background: linear-gradient(90deg,#ff6b9a,#ff4d6d); /* pink-red */
+      color:#fff;
+      border:none;
+      padding:12px 20px;
+      border-radius:999px;
+      font-weight:700;
+      cursor:pointer;
+      box-shadow: 0 10px 28px rgba(255,77,109,0.18);
+    }
+
+    .thank {
+      display:none;
+      text-align:center;
+      color:#ffe6ee;
+      margin-top:10px;
+      font-weight:700;
+    }
+
+    /* hearts */
+    .heart {
+      position:fixed;
+      pointer-events:none;
+      user-select:none;
+      z-index:9999;
+      font-size:28px;
+      will-change: transform, opacity;
+    }
+
+    footer {
+      margin-top:18px;
+      color: rgba(255,255,255,0.75);
+      font-size:13px;
+      opacity:0;
+      transition:opacity .6s ease .2s;
+    }
+    footer.visible { opacity:1; }
+
+    /* small screens */
+    @media (max-width:520px){
+      .password-card input{ width:150px; }
+      .envelope{ width:130px; height:86px; }
+      .envelope::before{ border-left:65px solid transparent; border-right:65px solid transparent; border-bottom:44px solid #000; }
+      .letter{ font-size:16px; padding:18px; }
+      .forgive-btn{ padding:10px 16px; font-size:15px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="panel" role="main" aria-live="polite">
+    <div class="envelope" id="envelope" aria-hidden="false" title="Envelope"></div>
+
+    <div class="password-area" id="passwordArea" aria-hidden="false">
+      <div class="password-card" role="form" aria-label="Enter password">
+        <input id="passwordInput" type="password" placeholder="Enter password" aria-label="password input">
+        <button id="openBtn" type="button" aria-label="Open letter">Open Letter 💌</button>
+      </div>
+      <div class="hint" id="hintText">(The only nickname you gave me)</div>
+    </div>
+
+    <div class="letter" id="letter" aria-hidden="true">
+      <h2>Dear Aditi,</h2>
+      <div id="letterText" aria-live="polite">
+        Hey Aditi — I’m so sorry for what happened. I never wanted to hurt you. I miss our laughs and silly moments. I’m ready to listen, learn, and make things right. Please forgive me.
+
+        <br><br>
+        <em style="color:#dfdbe8">(Nhi pta tha ki tu gussa ho jayegi.. bhaut sara chiz chal rha hai.. .)</em>
+      </div>
+    </div>
+
+    <div class="forgive-wrap" aria-hidden="true">
+      <button class="forgive-btn" id="forgiveBtn" aria-label="Forgive me">Forgive Me 💌</button>
+      <div class="thank" id="thankMsg">Thank you, Aditi 💜</div>
+    </div>
+
+    <footer id="siteFooter">Made with love — by someone 💌</footer>
+  </div>
+
+  <!-- calm instrumental (royalty-free) -->
+  <audio id="bgMusic" loop>
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_2c1c89a745.mp3?filename=calm-piano-ambient-112191.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    // elements
+    const openBtn = document.getElementById('openBtn');
+    const passwordInput = document.getElementById('passwordInput');
+    const passwordArea = document.getElementById('passwordArea');
+    const envelope = document.getElementById('envelope');
+    const letter = document.getElementById('letter');
+    const letterText = document.getElementById('letterText');
+    const forgiveBtn = document.getElementById('forgiveBtn');
+    const thankMsg = document.getElementById('thankMsg');
+    const siteFooter = document.getElementById('siteFooter');
+    const bgMusic = document.getElementById('bgMusic');
+
+    const PASSWORD = 'pookie';
+
+    // allow click and Enter key
+    openBtn.addEventListener('click', tryOpen);
+    passwordInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') tryOpen(); });
+
+    function tryOpen(){
+      const val = (passwordInput.value || '').trim().toLowerCase();
+      if (val === PASSWORD){
+        // fade out envelope and password area
+        envelope.style.transition = 'opacity .35s ease, transform .35s ease';
+        envelope.style.opacity = '0';
+        envelope.style.transform = 'scale(0.92)';
+        passwordArea.style.transition = 'opacity .35s ease, transform .35s ease';
+        passwordArea.style.opacity = '0';
+        passwordArea.style.transform = 'translateY(6px)';
+        // after fade remove them and show letter
+        setTimeout(() => {
+          envelope.remove();
+          passwordArea.remove();
+          revealLetter();
+        }, 380);
+      } else {
+        // bad feedback
+        passwordInput.value = '';
+        passwordInput.placeholder = 'Try again 💭';
+        passwordInput.animate([
+          { transform: 'translateX(0)' },
+          { transform: 'translateX(-6px)' },
+          { transform: 'translateX(6px)' },
+          { transform: 'translateX(0)' },
+        ], { duration: 420 });
+      }
+    }
+
+    function revealLetter(){
+      // show letter
+      letter.style.display = 'block';
+      letter.setAttribute('aria-hidden', 'false');
+
+      // start music (user already clicked)
+      bgMusic.play().catch(()=>{ /* some browsers block autoplay, but play() after user click allowed */ });
+
+      // typewriter reveal
+      const full = letterText.textContent.trim();
+      letterText.textContent = '';
+      let i = 0;
+      const speed = 36;
+      const timer = setInterval(()=>{
+        letterText.textContent += full.charAt(i);
+        i++;
+        if (i >= full.length){ clearInterval(timer); }
+      }, speed);
+
+      // show forgive button and footer
+      setTimeout(()=>{
+        forgiveBtn.style.display = 'inline-block';
+        forgiveBtn.setAttribute('aria-hidden','false');
+        // show footer visible
+        siteFooter.classList.add('visible');
+      }, 1200 + full.length * (speed/40)); // roughly after some typing progress
+    }
+
+    // forgive button behavior
+    forgiveBtn.addEventListener('click', ()=> {
+      // show hearts
+      for (let i=0;i<20;i++) createHeart();
+      // show thank you
+      thankMsg.style.display = 'block';
+      setTimeout(()=>{ thankMsg.style.opacity = '1'; }, 50);
+      // small pulse
+      forgiveBtn.animate([
+        { transform: 'scale(1)' }, { transform: 'scale(1.06)' }, { transform: 'scale(1)' }
+      ], { duration: 420 });
+    });
+
+    // create pink/red hearts floating upward
+    function createHeart(){
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.textContent = '❤';
+      document.body.appendChild(heart);
+      const size = Math.floor(Math.random() * 18) + 20;
+      heart.style.fontSize = size + 'px';
+      // random start near center-bottom
+      const startX = window.innerWidth/2 + (Math.random()-0.5) * 160;
+      const startY = window.innerHeight - 120 + (Math.random()-0.5)*40;
+      heart.style.left = startX + 'px';
+      heart.style.top = startY + 'px';
+      // random pink/red color
+      const colors = ['#ff5c8a','#ff4d6d','#ff7aa2','#ff2e63'];
+      heart.style.color = colors[Math.floor(Math.random()*colors.length)];
+      heart.style.opacity = 1;
+      heart.style.transform = 'translateY(0) scale(1)';
+      heart.style.transition = 'transform 1600ms cubic-bezier(.2,.9,.2,1), opacity 1600ms';
+      requestAnimationFrame(()=> {
+        heart.style.transform = `translateY(-220px) scale(${1 + Math.random()*0.4})`;
+        heart.style.opacity = 0;
+      });
+      setTimeout(()=> heart.remove(), 1700);
+    }
+
+    // accessibility: focus password input by default
+    passwordInput.focus();
+  </script>
+</body>
+</html>
